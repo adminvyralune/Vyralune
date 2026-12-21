@@ -152,16 +152,25 @@ textarea {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--gray-200);
   transition: var(--transition);
 }
 
-.navbar.scrolled {
-  background: rgba(255, 255, 255, 0.97);
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: -1;
+  transition: var(--transition);
+}
+
+.navbar.scrolled::before {
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--gray-200);
+  -webkit-backdrop-filter: blur(15px);
 }
 
 .navbar-inner {
@@ -268,7 +277,7 @@ textarea {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 2rem;
   list-style: none;
 }
 
@@ -279,6 +288,7 @@ textarea {
   color: var(--gray-100);
   transition: var(--transition);
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-link::after {
@@ -301,9 +311,10 @@ textarea {
 }
 
 .nav-cta {
-  margin-left: 1rem;
+  margin-left: 0.5rem;
   padding: 0.75rem 1.5rem;
   font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .nav-overlay {
@@ -317,7 +328,7 @@ textarea {
   transition: opacity 0.3s ease;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .hamburger {
     display: flex;
     z-index: 101;
@@ -338,6 +349,7 @@ textarea {
     top: 0;
     right: 0;
     bottom: 0;
+    height: 100dvh;
     width: 100%;
     max-width: min(320px, 100vw);
     background: var(--white);
@@ -348,6 +360,7 @@ textarea {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    overflow-y: auto;
     z-index: 100;
   }
 
@@ -2480,9 +2493,9 @@ li {
   background: rgba(10, 10, 10, 0.4);
   backdrop-filter: blur(4px);
   z-index: 99;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
 }
 
 .menu-toggle:checked ~ .nav-overlay,
@@ -2505,7 +2518,7 @@ li {
   transform: scale(1.05);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .navbar-inner {
     height: max(56px, env(safe-area-inset-top) + 12px);
     padding: 0 1rem;
