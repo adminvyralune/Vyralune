@@ -2396,3 +2396,642 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   Base Mobile & Responsive Optimizations
+   ========================================================================== */
+
+/* Prevent horizontal overflow on all devices */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Touch-friendly tap highlights on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Minimum touch target size (44x44px) for all interactive elements */
+button,
+a[role="button"],
+.nav-link,
+.btn-primary,
+.btn-outline,
+.service-toggle,
+.step-toggle,
+.faq-question,
+.work-tab,
+.demo-filter-tab,
+.hamburger,
+.social-link,
+.alternative-link,
+.modal-close,
+.demo-modal-close {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Comfortable line height and readable measure on small screens */
+p,
+li {
+  line-height: 1.75;
+}
+
+/* Safe area support for notched / pill-shaped devices */
+.container {
+  padding-left: max(2rem, env(safe-area-inset-left));
+  padding-right: max(2rem, env(safe-area-inset-right));
+}
+
+/* ==========================================================================
+   Navbar — Mobile Menu Overlay & Scroll Lock
+   ========================================================================== */
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-toggle:checked ~ .nav-overlay,
+.navbar .menu-toggle:checked ~ .nav-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.navbar-inner {
+  height: max(64px, env(safe-area-inset-top) + 16px);
+}
+
+.logo .brand-mark,
+.footer-logo .brand-mark {
+  transition: transform var(--transition);
+}
+
+.logo:hover .brand-mark,
+.footer-logo:hover .brand-mark {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    height: max(56px, env(safe-area-inset-top) + 12px);
+    padding: 0 1rem;
+  }
+
+  .hamburger {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hamburger-line {
+    width: 20px;
+    height: 2px;
+  }
+
+  .nav-links {
+    padding: calc(100px + env(safe-area-inset-top)) 1.5rem 2rem;
+    max-width: min(320px, 100vw);
+  }
+
+  .nav-list {
+    gap: 0;
+  }
+
+  .nav-list li {
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .nav-list li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-link {
+    padding: 1.25rem 0;
+    font-size: 1.125rem;
+    color: var(--black);
+  }
+
+  .nav-cta {
+    margin: 1.25rem 0 0;
+    padding: 1rem 1.5rem;
+    width: 100%;
+    text-align: center;
+    font-size: 0.875rem;
+  }
+}
+
+/* ==========================================================================
+   Hero — Comfortable Mobile Spacing
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 4rem 0 2rem;
+    min-height: auto;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 9vw, 4.5rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subheadline {
+    font-size: clamp(0.9375rem, 4vw, 1.125rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-trust-bar {
+    font-size: 0.6875rem;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-outline {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   Work Grid & Demo Grid — Mobile Column Control
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .work-grid,
+  .demo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .work-grid,
+  .demo-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .work-card,
+  .demo-card {
+    cursor: pointer;
+  }
+
+  .work-image-wrapper,
+  .demo-image-wrapper {
+    aspect-ratio: 9 / 16;
+  }
+}
+
+@media (max-width: 480px) {
+  .work-card,
+  .demo-card {
+    touch-action: manipulation;
+  }
+}
+
+/* ==========================================================================
+   Video & Demo Modals — Mobile Full-Screen Friendly
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .video-modal-overlay,
+  .demo-modal-overlay {
+    padding: 0.5rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .video-modal,
+  .demo-modal {
+    max-height: 100dvh;
+    height: auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .video-modal {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-modal {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-video-wrapper,
+  .demo-modal-video-wrapper {
+    height: min(40dvh, 320px);
+    order: 1;
+  }
+
+  .modal-info,
+  .demo-modal-info {
+    order: 2;
+    padding: 1.25rem;
+    overflow-y: auto;
+    max-height: 60dvh;
+  }
+
+  .modal-close,
+  .demo-modal-close {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 44px;
+    height: 44px;
+  }
+
+  .modal-title,
+  .demo-modal-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-context,
+  .demo-modal-context {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .modal-cta,
+  .demo-modal-cta {
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ==========================================================================
+   Services — Mobile Card Layout
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .service-item {
+    padding: 1.25rem 0;
+  }
+
+  .service-number {
+    font-size: 1.75rem;
+  }
+
+  .service-title {
+    font-size: 1.125rem;
+  }
+
+  .service-description {
+    max-width: 100%;
+  }
+
+  .details-grid {
+    gap: 1.25rem;
+  }
+
+  .package-card {
+    padding: 0.875rem;
+  }
+}
+
+/* ==========================================================================
+   Process — Mobile Step Layout
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .process-step {
+    padding-top: 3rem;
+  }
+
+  .step-number {
+    font-size: 3rem;
+  }
+
+  .step-title {
+    font-size: 1.125rem;
+  }
+
+  .step-description {
+    font-size: 0.9375rem;
+  }
+
+  .step-toggle {
+    font-size: 0.8125rem;
+    padding: 0.5rem 0;
+  }
+}
+
+/* ==========================================================================
+   Contact — Mobile Form Comfort
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .contact-layout {
+    gap: 2.5rem;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 4rem 0;
+  }
+
+  .contact-headline {
+    font-size: clamp(1.75rem, 9vw, 3rem);
+    line-height: 1.2;
+  }
+
+  .contact-subheadline {
+    font-size: clamp(0.9375rem, 4vw, 1.125rem);
+    margin-bottom: 2rem;
+  }
+
+  .form-row {
+    gap: 1rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 1rem; /* Prevents iOS zoom on focus */
+    padding: 0.875rem 0;
+  }
+
+  .contact-submit {
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .alternative-link {
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    gap: 0.625rem;
+  }
+
+  .alternative-link svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ==========================================================================
+   Footer — Mobile Stacking
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 2rem 1rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .footer-brand {
+    gap: 0.5rem;
+  }
+
+  .footer-social {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .social-list {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    padding: 0.625rem;
+  }
+
+  .social-link svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .footer-copyright,
+  .footer-legal {
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+
+  .footer-legal {
+    margin-top: 0.25rem;
+  }
+}
+
+/* ==========================================================================
+   Testimonials — Mobile Grid
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .testimonial-card {
+    padding: 1.75rem;
+  }
+
+  .testimonial-quote {
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+  }
+
+  .logos-grid {
+    gap: 1rem;
+  }
+
+  .logo-item {
+    padding: 1rem;
+  }
+
+  .logo-name {
+    font-size: 0.8125rem;
+  }
+
+  .logo-industry {
+    font-size: 0.6875rem;
+  }
+}
+
+/* ==========================================================================
+   Global Capability — Mobile Layout
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .global-grid {
+    gap: 2rem;
+  }
+
+  .regions-list {
+    gap: 1rem;
+  }
+
+  .region-card {
+    padding: 1.25rem;
+  }
+
+  .languages-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .languages-grid li {
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.625rem;
+  }
+
+  .capability-item {
+    padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   FAQ — Mobile Touch Targets
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .faq-grid {
+    gap: 0.5rem;
+  }
+
+  .faq-question {
+    padding: 1.125rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .faq-icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 0.5rem;
+  }
+
+  .faq-answer {
+    padding: 0 1.25rem 1rem;
+  }
+
+  .faq-answer p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+}
+
+/* ==========================================================================
+   About — Mobile Layout
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .about {
+    padding: 4rem 0;
+  }
+
+  .about-grid {
+    gap: 2.5rem;
+  }
+
+  .about-title {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    margin-bottom: 1rem;
+  }
+
+  .about-title::after {
+    bottom: -0.5rem;
+    width: 2rem;
+  }
+
+  .about-text p {
+    font-size: 0.9375rem;
+    max-width: 100%;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .stat {
+    padding: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.75rem;
+  }
+
+  .stat-label {
+    font-size: 0.6875rem;
+  }
+
+  .about-founder {
+    padding: 1.25rem;
+  }
+
+  .founder-name {
+    font-size: 1.25rem;
+  }
+
+  .founder-role {
+    font-size: 0.8125rem;
+    margin-bottom: 1rem;
+  }
+
+  .founder-bio {
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+  }
+
+  .founder-credentials span {
+    font-size: 0.8125rem;
+    padding-left: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   Marquee — Mobile Readability
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .marquee-text {
+    font-size: 0.8125rem;
+    padding: 0 1rem;
+  }
+}
+
+/* ==========================================================================
+   Section Headers — Mobile Spacing
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .section-header-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  .section-header {
+    font-size: 0.6875rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-subheadline {
+    font-size: clamp(0.9375rem, 4vw, 1rem);
+    margin-bottom: 2rem;
+    text-align: left;
+    max-width: 100%;
+  }
+}
+

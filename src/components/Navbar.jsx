@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,6 +15,18 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { href: '/demo-ads', label: 'Demo Ads' },
     { href: '/about', label: 'About' },
@@ -22,7 +35,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <header className={`navbar ${scrolled ? 'scrolled' : ''}`} ref={navRef}>
       <div className="navbar-inner container">
         <Link to="/" className="logo" aria-label="Vyralune Home">
           <BrandLogo size="md" />
@@ -35,12 +48,27 @@ export default function Navbar() {
           checked={mobileMenuOpen}
           onChange={(e) => setMobileMenuOpen(e.target.checked)}
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenuOpen}
         />
-        <label htmlFor="menu-toggle" className="hamburger" aria-hidden="true">
+        <label
+          htmlFor="menu-toggle"
+          className="hamburger"
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
         </label>
+
+        {/* Mobile menu overlay backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className="nav-overlay"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
 
         <nav className="nav-links" role="navigation" aria-label="Main navigation">
           <ul className="nav-list">
