@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/admin.vyralune@gmail.com';
+// GitHub-only backend: enquiries are captured as pre-filled issues in the repo.
+// No server, no API keys, no third-party form service (and no email verification) required.
+const GITHUB_REPO = 'adminvyralune/Vyralune';
+const GITHUB_ISSUE_URL = `https://github.com/${GITHUB_REPO}/issues/new`;
+const RECIPIENT_EMAIL = 'admin.vyralune@gmail.com';
 
 export default function Contact() {
   const [ref, isVisible] = useScrollAnimation();
@@ -11,27 +15,40 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [lastBody, setLastBody] = useState('');
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
 
-    const payload = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      company: formData.get('company'),
-      website: formData.get('website') || 'Not provided',
-      budget: formData.get('budget'),
-      goal: formData.get('goal'),
-      timeline: formData.get('timeline'),
-      message: formData.get('message'),
-      _subject: `New UGC Inquiry from ${formData.get('name')} (${formData.get('company')}) - Vyralune`,
-      _template: 'table',
-      _captcha: 'false',
-    };
+    const name = formData.get('name') || '';
+    const email = formData.get('email') || '';
+    const company = formData.get('company') || '';
+    const website = formData.get('website') || 'Not provided';
+    const budget = formData.get('budget') || 'Not provided';
+    const goal = formData.get('goal') || 'Not provided';
+    const timeline = formData.get('timeline') || 'Not provided';
+    const message = formData.get('message') || '';
 
-    const mailtoBody = `Name: ${payload.name}\nEmail: ${payload.email}\nCompany: ${payload.company}\nWebsite/IG: ${payload.website}\nBudget: ${payload.budget}\nGoal: ${payload.goal}\nTimeline: ${payload.timeline}\n\nMessage:\n${payload.message}`;
-    const mailtoHref = `mailto:admin.vyralune@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(mailtoBody)}`;
+    const title = `New UGC Inquiry from ${name} (${company || 'N/A'}) - Vyralune`;
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Company: ${company}`,
+      `Website/IG: ${website}`,
+      `Budget: ${budget}`,
+      `Goal: ${goal}`,
+      `Timeline: ${timeline}`,
+      '',
+      'Message:',
+      message,
+      '',
+      '---',
+      'Submitted via the Vyralune "Start Your UGC Campaign" form.',
+    ].join('\n');
+
+    // Mailto fallback for customers who prefer (or cannot use) GitHub.
+    const mailtoBody = `Name: ${name}\nEmail: ${email}\nCompany: ${company}\nWebsite/IG: ${website}\nBudget: ${budget}\nGoal: ${goal}\nTimeline: ${timeline}\n\nMessage:\n${message}`;
+    const mailtoHref = `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(mailtoBody)}`;
     setFallbackMailto(mailtoHref);
     setLastBody(mailtoBody);
     setCopied(false);
@@ -39,23 +56,13 @@ export default function Contact() {
     setStatus('submitting');
     setErrorMessage('');
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
-
     try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
+      const issueUrl = `${GITHUB_ISSUE_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      const opened = window.open(issueUrl, '_blank', 'noopener,noreferrer');
 
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success === 'false' || result.success === false) {
-        throw new Error(result.message || 'Could not send inquiry automatically.');
+      // If the popup was blocked, fall back to navigating the current tab.
+      if (!opened) {
+        window.location.href = issueUrl;
       }
 
       setStatus('success');
@@ -63,12 +70,8 @@ export default function Contact() {
     } catch (err) {
       setStatus('error');
       setErrorMessage(
-        err.name === 'AbortError'
-          ? 'Request timed out (your browser or network may be blocking the form service).'
-          : err.message || 'Unable to submit right now. You can send via your email app below.'
+        err && err.message ? `Unable to open GitHub: ${err.message}` : 'Unable to open GitHub. You can send your enquiry via your email app below.',
       );
-    } finally {
-      clearTimeout(timeoutId);
     }
   };
 
@@ -172,7 +175,7 @@ export default function Contact() {
               className="btn-primary contact-submit"
               disabled={status === 'submitting'}
             >
-              {status === 'submitting' ? 'Sending Inquiry...' : 'Send Inquiry — Get Reply in 24h'}
+              {status === 'submitting' ? 'Opening GitHub Issue...' : 'Send Inquiry — Get Reply in 24h'}
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -180,7 +183,14 @@ export default function Contact() {
 
             {status === 'success' && (
               <div className="form-status form-status--success" role="status">
-                Inquiry sent! We&apos;ll review your brief and reply to your email within 24 hours.
+                Inquiry details prepared! A GitHub issue has been opened with your brief — please submit it to send.
+                {fallbackMailto && (
+                  <div style={{ marginTop: '0.75rem' }}>
+                    <a href={fallbackMailto} className="form-status-link">
+                      Prefer email? Open in your email app
+                    </a>
+                  </div>
+                )}
               </div>
             )}
 
