@@ -2521,27 +2521,6 @@ li {
    Navbar — Mobile Menu Overlay & Scroll Lock
    ========================================================================== */
 
-.nav-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 10, 10, 0.4);
-  backdrop-filter: blur(4px);
-  z-index: 99;
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 0.3s ease;
-}
-
-.menu-toggle:checked ~ .nav-overlay,
-.navbar .menu-toggle:checked ~ .nav-overlay {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.navbar-inner {
-  height: max(64px, env(safe-area-inset-top) + 16px);
-}
-
 .logo .brand-mark,
 .footer-logo .brand-mark {
   transition: transform var(--transition);

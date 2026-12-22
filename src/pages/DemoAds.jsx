@@ -2,6 +2,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const base = import.meta.env.BASE_URL;
@@ -236,7 +237,7 @@ function DemoCard({ item, onOpenModal }) {
             <span className="demo-category">{item.category}</span>
           </>
         )}
-        <div className="demo-overlay" onClick={handleTogglePlay}>
+        <div className="demo-overlay" onClick={(e) => { e.stopPropagation(); handleTogglePlay(); }}>
           <span className="demo-play">{isPlaying ? 'Pause' : 'Play Reel'}</span>
         </div>
       </div>
@@ -316,9 +317,9 @@ function DemoModal({ item, onClose, isOpen }) {
           <span className="demo-modal-metric">{item.metric}</span>
           <p className="demo-modal-context">{item.context}</p>
           <div className="demo-modal-actions">
-            <a href={`${import.meta.env.BASE_URL}contact`} className="btn-primary demo-modal-cta" onClick={onClose}>
+            <Link to="/contact" className="btn-primary demo-modal-cta" onClick={onClose}>
               Book Similar Campaign
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -405,9 +406,9 @@ function DemoAdsSection() {
           <p style={{ fontSize: 'clamp(1rem, 2vw, 1.125rem)', color: '#666666', maxWidth: '60ch', margin: '0 auto 2rem', lineHeight: '1.7' }}>
             We script, cast, shoot, and deliver high-converting short-form video in 5–7 days.
           </p>
-          <a href={`${import.meta.env.BASE_URL}contact`} className="btn-primary">
+          <Link to="/contact" className="btn-primary">
             Start Your Demo Campaign
-          </a>
+          </Link>
         </div>
       </div>
     </section>

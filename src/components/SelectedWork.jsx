@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const base = import.meta.env.BASE_URL;
@@ -222,7 +223,7 @@ function WorkCard({ item, onOpenModal }) {
             <span className="work-type-badge" aria-hidden="true">{item.category}</span>
           </>
         )}
-        <div className="work-overlay" onClick={handleTogglePlay}>
+        <div className="work-overlay" onClick={(e) => { e.stopPropagation(); handleTogglePlay(); }}>
           <span className="work-play">{isPlaying ? 'Pause' : 'Play Reel'}</span>
         </div>
       </div>
@@ -298,9 +299,9 @@ function VideoModal({ item, onClose, isOpen }) {
           <span className="modal-category">{item.category}</span>
           <span className="modal-metric">{item.metric}</span>
           <p className="modal-context">{item.context}</p>
-          <a href={`${import.meta.env.BASE_URL}#contact`} className="btn-primary modal-cta" onClick={onClose}>
+          <Link to="/contact" className="btn-primary modal-cta" onClick={onClose}>
             Discuss Similar Project
-          </a>
+          </Link>
         </div>
       </div>
     </div>,

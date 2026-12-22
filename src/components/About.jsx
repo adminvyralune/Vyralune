@@ -1,4 +1,5 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { Link } from 'react-router-dom';
 
 export default function About() {
   const [ref, isVisible] = useScrollAnimation();
@@ -62,9 +63,9 @@ export default function About() {
           </div>
         </div>
         <div className="about-cta">
-          <a href={`${import.meta.env.BASE_URL}contact`} className="btn-primary">
+          <Link to="/contact" className="btn-primary">
             Start Your UGC Campaign
-          </a>
+          </Link>
         </div>
       </div>
     </section>
