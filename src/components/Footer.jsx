@@ -1,16 +1,11 @@
 import BrandLogo from './BrandLogo';
 
 const socialLinks = [
-  { href: 'https://instagram.com/vyralune', label: 'Instagram', icon: (
+  { href: 'https://www.instagram.com/vyralune.official?gwpx=MTBjZnM0bnF5OTdxOA%3D%3D', label: 'Instagram', icon: (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  )},
-  { href: 'https://tiktok.com/@vyralune', label: 'TikTok', icon: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M15 8.5a5 5 0 0 1 7 0 4.5 4.5 0 0 0-7 0M3 12a6 6 0 0 1 6-6 5 5 0 0 1 7 3.2M15 15.5a5 5 0 0 1-7 0" />
     </svg>
   )},
   { href: 'https://linkedin.com/company/vyralune', label: 'LinkedIn', icon: (
@@ -18,11 +13,6 @@ const socialLinks = [
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
       <rect x="2" y="9" width="4" height="12" />
       <circle cx="4" cy="4" r="2" />
-    </svg>
-  )},
-  { href: 'https://x.com/vyralune', label: 'X', icon: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M18 11.5a4.2 4.2 0 0 0-1.6 1 8.5 8.5 0 0 1-2.9 0c.5-.4.9-.8 1.3-1.3a4.2 4.2 0 0 0-7.3 0 12 12 0 0 0 6.3 2.4 12 12 0 0 1 1.3-13.5 7.5 7.5 0 0 1 2.5 10" />
     </svg>
   )},
   { href: 'mailto:admin.vyralune@gmail.com', label: 'Email', icon: (
@@ -46,7 +36,7 @@ export default function Footer() {
               © 2026 VYRALUNE. All rights reserved.
             </p>
             <p className="footer-legal">
-              Privacy Policy · Terms of Service
+              <a href="mailto:admin.vyralune@gmail.com">admin.vyralune@gmail.com</a> · Privacy Policy · Terms of Service
             </p>
           </div>
           <nav className="footer-social" aria-label="Social media links">
