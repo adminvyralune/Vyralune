@@ -302,11 +302,13 @@ textarea {
   transition: var(--transition);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
   color: var(--black);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
   width: 100%;
 }
 
@@ -318,6 +320,7 @@ textarea {
 }
 
 .nav-overlay {
+  display: none;
   position: fixed;
   inset: 0;
   background: rgba(10, 10, 10, 0.4);
@@ -329,6 +332,10 @@ textarea {
 }
 
 @media (max-width: 900px) {
+  .nav-overlay {
+    display: block;
+  }
+
   .hamburger {
     display: flex;
     z-index: 101;

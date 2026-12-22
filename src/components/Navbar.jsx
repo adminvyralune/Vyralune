@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,15 +15,29 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Close mobile menu and scroll to top on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  // Lock body scroll only when mobile menu is open, and close on Escape
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    if (mobileMenuOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
   const toggleMenu = () => setMobileMenuOpen((prev) => !prev);
+  const closeMenu = () => setMobileMenuOpen(false);
 
   const navLinks = [
     { href: '/demo-ads', label: 'Demo Ads' },
@@ -34,7 +49,7 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="navbar-inner container">
-        <Link to="/" className="logo" aria-label="Vyralune Home">
+        <Link to="/" className="logo" aria-label="Vyralune Home" onClick={closeMenu}>
           <BrandLogo size="md" />
         </Link>
 
@@ -50,11 +65,10 @@ export default function Navbar() {
           <span className="hamburger-line"></span>
         </button>
 
-        {/* Mobile menu overlay backdrop */}
         {mobileMenuOpen && (
           <div
             className="nav-overlay"
-            onClick={toggleMenu}
+            onClick={closeMenu}
             aria-hidden="true"
           />
         )}
@@ -67,16 +81,20 @@ export default function Navbar() {
           <ul className="nav-list">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link to={link.href} className="nav-link" onClick={toggleMenu}>
+                <NavLink
+                  to={link.href}
+                  className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                  onClick={closeMenu}
+                >
                   {link.label}
-                </Link>
+                </NavLink>
               </li>
             ))}
             <li>
               <Link
                 to="/contact"
                 className="btn-primary nav-cta"
-                onClick={toggleMenu}
+                onClick={closeMenu}
               >
                 Book a Strategy Call
               </Link>
