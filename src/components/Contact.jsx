@@ -8,6 +8,8 @@ export default function Contact() {
   const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
   const [errorMessage, setErrorMessage] = useState('');
   const [fallbackMailto, setFallbackMailto] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [lastBody, setLastBody] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,14 +27,20 @@ export default function Contact() {
       message: formData.get('message'),
       _subject: `New UGC Inquiry from ${formData.get('name')} (${formData.get('company')}) - Vyralune`,
       _template: 'table',
+      _captcha: 'false',
     };
 
     const mailtoBody = `Name: ${payload.name}\nEmail: ${payload.email}\nCompany: ${payload.company}\nWebsite/IG: ${payload.website}\nBudget: ${payload.budget}\nGoal: ${payload.goal}\nTimeline: ${payload.timeline}\n\nMessage:\n${payload.message}`;
     const mailtoHref = `mailto:admin.vyralune@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(mailtoBody)}`;
     setFallbackMailto(mailtoHref);
+    setLastBody(mailtoBody);
+    setCopied(false);
 
     setStatus('submitting');
     setErrorMessage('');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
       const response = await fetch(FORM_ENDPOINT, {
@@ -42,6 +50,7 @@ export default function Contact() {
           Accept: 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       const result = await response.json().catch(() => ({}));
@@ -53,8 +62,19 @@ export default function Contact() {
       form.reset();
     } catch (err) {
       setStatus('error');
-      setErrorMessage(err.message || 'Unable to submit right now. You can send via your email app below.');
+      setErrorMessage(
+        err.name === 'AbortError'
+          ? 'Request timed out (your browser or network may be blocking the form service).'
+          : err.message || 'Unable to submit right now. You can send via your email app below.'
+      );
+    } finally {
+      clearTimeout(timeoutId);
     }
+  };
+
+  const handleCopy = () => {
+    if (!lastBody) return;
+    navigator.clipboard?.writeText(lastBody).then(() => setCopied(true)).catch(() => {});
   };
 
   return (
@@ -167,11 +187,16 @@ export default function Contact() {
             {status === 'error' && (
               <div className="form-status form-status--error" role="alert">
                 <span>{errorMessage}</span>
-                {fallbackMailto && (
-                  <a href={fallbackMailto} className="form-status-link">
-                    Open in Email App
-                  </a>
-                )}
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                  {fallbackMailto && (
+                    <a href={fallbackMailto} className="form-status-link">
+                      Open in Email App
+                    </a>
+                  )}
+                  <button type="button" onClick={handleCopy} className="form-status-link">
+                    {copied ? 'Copied!' : 'Copy Details'}
+                  </button>
+                </div>
               </div>
             )}
 
