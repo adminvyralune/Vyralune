@@ -1638,11 +1638,8 @@ textarea {
 }
 
 .contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 350px;
-  gap: 4rem;
   text-align: left;
-  max-width: 1000px;
+  max-width: 480px;
   margin: 0 auto;
 }
 
