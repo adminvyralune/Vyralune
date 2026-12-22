@@ -73,15 +73,13 @@ export default function Navbar() {
               </li>
             ))}
             <li>
-              <a
-                href="https://calendly.com"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/contact"
                 className="btn-primary nav-cta"
                 onClick={toggleMenu}
               >
                 Book a Strategy Call
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

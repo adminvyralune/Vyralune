@@ -1708,6 +1708,43 @@ textarea {
   margin-top: 0.5rem;
 }
 
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-status {
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border: 1px solid var(--gray-200);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.form-status--success {
+  background: var(--gray-400);
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.form-status--error {
+  background: #fff5f5;
+  border-color: #c53030;
+  color: #9b2c2c;
+}
+
+.form-status-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: inherit;
+}
+
 .form-privacy {
   font-size: 0.75rem;
   color: var(--gray-100);
