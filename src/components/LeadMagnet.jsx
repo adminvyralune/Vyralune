@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/admin.vyralune@gmail.com';
+
 export default function LeadMagnet() {
+  const [ref, isVisible] = useScrollAnimation();
   const [status, setStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
-
-  const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/YOUR_FORM_ID';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -13,30 +14,46 @@ export default function LeadMagnet() {
     setStatus(null);
 
     const formData = new FormData(e.target);
-    formData.append('subject', 'Vyralune Lead Magnet — Free UGC Creative Brief');
+    const payload = {
+      name: formData.get('name') || '',
+      email: formData.get('email') || '',
+      brand: formData.get('brand') || 'Not provided',
+      _subject: 'Vyralune Lead Magnet — Free UGC Creative Brief',
+      _template: 'table',
+      _captcha: 'false',
+    };
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
-      if (response.ok) {
-        setStatus({ type: 'success', message: 'Brief sent to your inbox. Check spam if you don&apos;t see it.' });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.success !== 'false' && result.success !== false) {
+        setStatus({ type: 'success', message: "Brief request sent! We'll email it to you shortly." });
         e.target.reset();
       } else {
-        setStatus({ type: 'error', message: 'Couldn&apos;t send. Email admin.vyralune@gmail.com instead.' });
+        setStatus({ type: 'error', message: "Couldn't send right now. Email admin.vyralune@gmail.com instead." });
       }
-    } catch (err) {
-      setStatus({ type: 'error', message: 'Couldn&apos;t send. Email admin.vyralune@gmail.com instead.' });
+    } catch {
+      setStatus({ type: 'error', message: "Couldn't send right now. Email admin.vyralune@gmail.com instead." });
     } finally {
+      clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
 
   return (
-    <section ref={{current: null}} className={`lead-magnet animate-fade-up`} id="lead-magnet" aria-labelledby="lead-magnet-heading">
+    <section ref={ref} className={`lead-magnet animate-fade-up ${isVisible ? 'visible' : ''}`} id="lead-magnet" aria-labelledby="lead-magnet-heading">
       <div className="container">
         <div className="lead-magnet-card">
           <div className="lead-magnet-content">
