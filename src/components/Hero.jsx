@@ -32,12 +32,12 @@ export default function Hero() {
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </Link>
-            <a href="#demo-reels" className="btn-outline hero-cta">
+            <Link to="/demo-ads" className="btn-outline hero-cta">
               View Portfolio
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
         <a href="#demo-reels" className="hero-visual" aria-label="Featured Automotive UGC Reel — View Portfolio">
