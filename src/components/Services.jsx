@@ -15,9 +15,9 @@ const services = [
       'Spark Ads / Branded Content setup',
     ],
     packages: [
-      { name: 'One-Off Campaign Pack', assets: '15–30 videos', timeline: '2–3 weeks', ideal: 'Product launch, seasonal push' },
-      { name: 'Monthly UGC Retainer', assets: '30–60+ videos/mo', timeline: 'Rolling weekly', ideal: 'Always-on paid social, scaling' },
-      { name: 'Creator Casting + Production', assets: '10–20 videos', timeline: '10–14 days', ideal: 'Brands with in-house editing' },
+      { name: 'One-Off Campaign Pack', assets: '15–30 videos', timeline: '2–3 weeks', price: 'Starting from $3,500', ideal: 'Product launch, seasonal push' },
+      { name: 'Monthly UGC Retainer', assets: '30–60+ videos/mo', timeline: 'Rolling weekly', price: 'Starting from $4,500/mo', ideal: 'Always-on paid social, scaling' },
+      { name: 'Creator Casting + Production', assets: '10–20 videos', timeline: '10–14 days', price: 'Starting from $2,500', ideal: 'Brands with in-house editing' },
     ],
     turnaround: 'Script in 48h • First cut in 5 days • 2 revision rounds',
     platforms: 'TikTok, Instagram Reels, YouTube Shorts, Meta Ads, Spark Ads, Amazon/Shopify',
@@ -35,9 +35,9 @@ const services = [
       'Platform-specific exports',
     ],
     packages: [
-      { name: 'Launch Demo Pack', assets: '8–12 videos', timeline: '2 weeks', ideal: 'New product/feature release' },
-      { name: 'Evergreen Demo Library', assets: '15–25 videos', timeline: '3–4 weeks', ideal: 'PDP, email, paid social' },
-      { name: 'Creator-Led Demos', assets: '10–20 videos', timeline: '10–14 days', ideal: 'Authentic hands-on feel' },
+      { name: 'Launch Demo Pack', assets: '8–12 videos', timeline: '2 weeks', price: 'Starting from $2,500', ideal: 'New product/feature release' },
+      { name: 'Evergreen Demo Library', assets: '15–25 videos', timeline: '3–4 weeks', price: 'Starting from $5,000', ideal: 'PDP, email, paid social' },
+      { name: 'Creator-Led Demos', assets: '10–20 videos', timeline: '10–14 days', price: 'Starting from $3,000', ideal: 'Authentic hands-on feel' },
     ],
     turnaround: 'Storyboard in 48h • Shoot in 3–5 days • Edit in 3 days',
     platforms: 'Instagram Reels, TikTok, YouTube, Amazon/Shopify PDP, Website, Email',
@@ -55,9 +55,9 @@ const services = [
       'Case study write-ups (optional)',
     ],
     packages: [
-      { name: 'Testimonial Sprint', assets: '6–8 videos', timeline: '2 weeks', ideal: 'Trust-building for ads/landing pages' },
-      { name: 'Ongoing Advocacy Program', assets: '3–5 videos/mo', timeline: 'Rolling', ideal: 'Continuous social proof pipeline' },
-      { name: 'Enterprise Case Studies', assets: '4–6 deep-dives', timeline: '4–6 weeks', ideal: 'B2B sales enablement' },
+      { name: 'Testimonial Sprint', assets: '6–8 videos', timeline: '2 weeks', price: 'Starting from $2,000', ideal: 'Trust-building for ads/landing pages' },
+      { name: 'Ongoing Advocacy Program', assets: '3–5 videos/mo', timeline: 'Rolling', price: 'Starting from $1,800/mo', ideal: 'Continuous social proof pipeline' },
+      { name: 'Enterprise Case Studies', assets: '4–6 deep-dives', timeline: '4–6 weeks', price: 'Starting from $4,000', ideal: 'B2B sales enablement' },
     ],
     turnaround: 'Outreach & scheduling in 3 days • Shoot in 2 days • Edit in 4 days',
     platforms: 'LinkedIn, Meta Ads, Website, Sales Decks, Email, YouTube',
@@ -75,9 +75,9 @@ const services = [
       'Performance tracking setup',
     ],
     packages: [
-      { name: 'Strategy Sprint', assets: 'Full playbook', timeline: '1 week', ideal: 'New brands, pivot campaigns' },
-      { name: 'Monthly Creative Direction', assets: 'Ongoing', timeline: 'Retainer', ideal: 'Scaling brands, multi-market' },
-      { name: 'Script Bank', assets: '20–50 scripts', timeline: '2 weeks', ideal: 'In-house production teams' },
+      { name: 'Strategy Sprint', assets: 'Full playbook', timeline: '1 week', price: 'Starting from $2,500', ideal: 'New brands, pivot campaigns' },
+      { name: 'Monthly Creative Direction', assets: 'Ongoing', timeline: 'Retainer', price: 'Starting from $3,000/mo', ideal: 'Scaling brands, multi-market' },
+      { name: 'Script Bank', assets: '20–50 scripts', timeline: '2 weeks', price: 'Starting from $3,000', ideal: 'In-house production teams' },
     ],
     turnaround: 'Research in 2 days • Framework in 3 days • Scripts in 2 days',
     platforms: 'All short-form platforms — strategy is platform-agnostic',
@@ -86,7 +86,7 @@ const services = [
 
 export default function Services() {
   const [ref, isVisible] = useScrollAnimation();
-  const [expandedIndex, setExpandedIndex] = useState(null);
+  const [expandedIndex, setExpandedIndex] = useState(0);
 
   return (
     <section ref={ref} className={`services animate-fade-up ${isVisible ? 'visible' : ''}`} id="services" aria-labelledby="services-heading">
@@ -94,6 +94,9 @@ export default function Services() {
         <header className="section-header-wrapper">
           <h2 id="services-heading" className="section-header">Services</h2>
           <p className="section-subheadline">Four engagement models. Transparent deliverables. Platform-ready assets.</p>
+          <div className="pricing-disclaimer">
+            <strong>Pricing transparency:</strong> All prices shown are starting estimates per project. Final quotes depend on volume, creator rates, and turnaround. All packages include scripting, production, post-production, and paid ad usage rights across all platforms.
+          </div>
         </header>
         <div className="services-list">
           {services.map((service, index) => (
@@ -134,6 +137,7 @@ export default function Services() {
                         {service.packages.map((pkg, i) => (
                           <div key={i} className="package-card">
                             <span className="package-name">{pkg.name}</span>
+                            <span className="package-price">{pkg.price}</span>
                             <span className="package-assets">{pkg.assets}</span>
                             <span className="package-timeline">{pkg.timeline}</span>
                             <span className="package-ideal">{pkg.ideal}</span>

@@ -76,7 +76,7 @@ export default function Process() {
       <div className="container">
         <header className="section-header-wrapper">
           <h2 id="process-heading" className="section-header">Process</h2>
-          <p className="section-subheadline">From brief to performing assets in 8 days. Transparent timeline, clear client touchpoints.</p>
+          <p className="section-subheadline">From brief to performing assets in 5–7 business days. Transparent timeline, clear client touchpoints.</p>
         </header>
         <div className="process-grid">
           {steps.map((step, index) => (

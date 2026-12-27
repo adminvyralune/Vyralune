@@ -14,6 +14,16 @@ const media = (slug) => ({
 
 const demoItems = [
   {
+    id: 12,
+    title: 'Car — Automotive UGC',
+    category: 'Automotive · Featured',
+    type: 'automotive',
+    metric: '1.4M Organic Views',
+    context: 'Dynamic handheld exterior & interior shots • Creator voiceover',
+    ...media('car'),
+    length: '0:27',
+  },
+  {
     id: 1,
     title: 'Tasting Table — Food & Bev UGC',
     category: 'Food & Beverage',
@@ -48,7 +58,7 @@ const demoItems = [
     title: 'Bloom Cake — Food & Bev UGC',
     category: 'Food & Beverage',
     type: 'food-bev',
-    metric: 'Organic Views',
+    metric: '1.6M Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
     ...media('bloom-cake-demo-1'),
     length: '0:15',
@@ -58,7 +68,7 @@ const demoItems = [
     title: 'Chitrangada — Beauty UGC',
     category: 'Beauty & Skincare',
     type: 'beauty',
-    metric: 'Paid Social ROAS',
+    metric: '3.8x Paid Social ROAS',
     context: 'Phone-shot aesthetic • Burned-in captions • Before/after structure',
     ...media('chitrangada'),
     length: '0:30',
@@ -68,7 +78,7 @@ const demoItems = [
     title: 'Diamond Gusset — Apparel UGC',
     category: 'Apparel & Fashion',
     type: 'apparel',
-    metric: 'Link Clicks',
+    metric: '145K Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
     ...media('diamond-gusset'),
     length: '0:22',
@@ -78,7 +88,7 @@ const demoItems = [
     title: "Effie's Homemade — Food UGC",
     category: 'Food & Beverage',
     type: 'food-bev',
-    metric: 'Organic Views',
+    metric: '1.2M Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
     ...media('effies-homemade'),
     length: '0:15',
@@ -88,7 +98,7 @@ const demoItems = [
     title: 'Ginew — Apparel UGC',
     category: 'Apparel & Fashion',
     type: 'apparel',
-    metric: 'Link Clicks',
+    metric: '210K Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
     ...media('ginew'),
     length: '0:22',
@@ -98,7 +108,7 @@ const demoItems = [
     title: "Morgenstern's Finest Ice Cream — Food UGC",
     category: 'Food & Beverage',
     type: 'food-bev',
-    metric: 'Organic Views',
+    metric: '1.9M Organic Views',
     context: 'Creator handheld • Real kitchen setting • Native TikTok format',
     ...media('morgenstern'),
     length: '0:15',
@@ -108,7 +118,7 @@ const demoItems = [
     title: 'ORIGIN® — Apparel UGC',
     category: 'Apparel & Fashion',
     type: 'apparel',
-    metric: 'Link Clicks',
+    metric: '165K Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
     ...media('origin'),
     length: '0:22',
@@ -118,7 +128,7 @@ const demoItems = [
     title: 'Round-House — Apparel UGC',
     category: 'Apparel & Fashion',
     type: 'apparel',
-    metric: 'Link Clicks',
+    metric: '130K Link Clicks',
     context: 'Authentic fit demo • Outdoor/studio mix • Creator voiceover',
     ...media('round-house'),
     length: '0:22',
@@ -130,11 +140,11 @@ const filters = [
   { id: 'food-bev', label: 'Food & Bev' },
   { id: 'beauty', label: 'Beauty' },
   { id: 'apparel', label: 'Apparel' },
+  { id: 'automotive', label: 'Automotive' },
 ];
 
 function DemoCard({ item, onOpenModal }) {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [videoError, setVideoError] = useState(false);
@@ -163,10 +173,7 @@ function DemoCard({ item, onOpenModal }) {
   const handlePlay = () => {
     const video = videoRef.current;
     if (video) {
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+      video.play().catch(() => {});
     }
   };
 
@@ -174,21 +181,6 @@ function DemoCard({ item, onOpenModal }) {
     const video = videoRef.current;
     if (video) {
       video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const handleTogglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (isPlaying) {
-      video.pause();
-      setIsPlaying(false);
-    } else {
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -237,8 +229,8 @@ function DemoCard({ item, onOpenModal }) {
             <span className="demo-category">{item.category}</span>
           </>
         )}
-        <div className="demo-overlay" onClick={(e) => { e.stopPropagation(); handleTogglePlay(); }}>
-          <span className="demo-play">{isPlaying ? 'Pause' : 'Play Reel'}</span>
+        <div className="demo-overlay">
+          <span className="demo-play">Watch Reel</span>
         </div>
       </div>
       <div className="demo-info">

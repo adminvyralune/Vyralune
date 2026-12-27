@@ -1,12 +1,11 @@
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
-import Marquee from '../components/Marquee';
-import SelectedWork from '../components/SelectedWork';
+import DemoReels from '../components/DemoReels';
 import Services from '../components/Services';
+import WhoWeServe from '../components/WhoWeServe';
 import Process from '../components/Process';
 import Testimonials from '../components/Testimonials';
-import GlobalCapability from '../components/GlobalCapability';
-import FAQ from '../components/FAQ';
+import LeadMagnet from '../components/LeadMagnet';
 import About from '../components/About';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
@@ -18,13 +17,12 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Marquee />
-        <SelectedWork />
+        <DemoReels />
         <Services />
+        <WhoWeServe />
         <Process />
         <Testimonials />
-        <GlobalCapability />
-        <FAQ />
+        <LeadMagnet />
         <About />
         <Contact />
       </main>

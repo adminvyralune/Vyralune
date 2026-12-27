@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vyralune — UGC Creative Insights</title>
+    <link>https://vyralune.com/blog</link>
+    <description>Creative strategy, production playbooks, and platform breakdowns for performance UGC.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://vyralune.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The UGC Hook Framework That Stops the Scroll</title>
+      <link>https://vyralune.com/blog/ugc-hook-framework-that-stops-the-scroll</link>
+      <guid>https://vyralune.com/blog/ugc-hook-framework-that-stops-the-scroll</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Most UGC ads die in the first 3 seconds. Here's the 3-hook framework we use to stop thumbs and drive ROAS across TikTok, Reels, and Shorts.</description>
+      <category>Creative Strategy</category>
+    </item>
+    <item>
+      <title>Creator Casting Checklist: What to Look For (and Red Flags)</title>
+      <link>https://vyralune.com/blog/creator-casting-checklist-red-flags</link>
+      <guid>https://vyralune.com/blog/creator-casting-checklist-red-flags</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Casting the wrong creator wastes budget and dilutes your brand. Our 7-point checklist for vetting UGC creators before production.</description>
+      <category>Production</category>
+    </item>
+    <item>
+      <title>UGC vs Stock Footage: A Performance Comparison</title>
+      <link>https://vyralune.com/blog/ugc-vs-stock-footage-performance-comparison</link>
+      <guid>https://vyralune.com/blog/ugc-vs-stock-footage-performance-comparison</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Does UGC actually outperform polished stock creative? We ran split tests across 12 brands.</description>
+      <category>Performance</category>
+    </item>
+    <item>
+      <title>Repurposing UGC Across TikTok, Reels, and Shorts</title>
+      <link>https://vyralune.com/blog/repurposing-ugc-across-platforms</link>
+      <guid>https://vyralune.com/blog/repurposing-ugc-across-platforms</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Don't film once and post once. Here's how we adapt one UGC shoot into 10+ platform-ready assets.</description>
+      <category>Distribution</category>
+    </item>
+    <item>
+      <title>Inside Our 7-Day UGC Production Timeline</title>
+      <link>https://vyralune.com/blog/7-day-ugc-production-timeline</link>
+      <guid>https://vyralune.com/blog/7-day-ugc-production-timeline</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description>How we go from brief to delivered assets in 5–7 days without sacrificing quality.</description>
+      <category>Process</category>
+    </item>
+    <item>
+      <title>UGC for Healthcare Brands: Compliance &amp; Trust Guide</title>
+      <link>https://vyralune.com/blog/ugc-for-healthcare-compliance-guide</link>
+      <guid>https://vyralune.com/blog/ugc-for-healthcare-compliance-guide</guid>
+      <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Healthcare and wellness brands face stricter ad rules. How to run UGC campaigns that convert while staying compliant.</description>
+      <category>Healthcare</category>
+    </item>
+  </channel>
+</rss>

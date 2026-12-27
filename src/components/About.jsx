@@ -34,12 +34,8 @@ export default function About() {
                 <span className="stat-label">Vetted Creators Globally</span>
               </div>
               <div className="stat">
-                <span className="stat-value">50+</span>
-                <span className="stat-label">Brands Served</span>
-              </div>
-              <div className="stat">
-                <span className="stat-value">7</span>
-                <span className="stat-label">Day Average Turnaround</span>
+                <span className="stat-value">5–7 days</span>
+                <span className="stat-label">Average Turnaround</span>
               </div>
               <div className="stat">
                 <span className="stat-value">25+</span>
@@ -48,11 +44,14 @@ export default function About() {
             </div>
           </div>
           <div className="about-founder">
+            <div className="founder-avatar">
+              <span className="avatar-initials">VY</span>
+            </div>
             <div className="founder-info">
-              <h4 className="founder-name">vyralune</h4>
+              <h4 className="founder-name">Vyralune Founder</h4>
               <p className="founder-role">Founder & Creative Director</p>
               <p className="founder-bio">
-                Former growth lead at a $200M DTC portfolio. Built and scaled UGC creative engines for 15+ brands across beauty, fintech, health, and SaaS. Obsessed with the intersection of creative strategy and platform mechanics.
+                Former growth lead at a $200M DTC portfolio. Built and scaled UGC creative engines across beauty, fintech, health, and SaaS. Obsessed with the intersection of creative strategy and platform mechanics.
               </p>
               <div className="founder-credentials">
                 <span>$50M+ in attributed ad spend managed</span>
@@ -63,8 +62,8 @@ export default function About() {
           </div>
         </div>
         <div className="about-cta">
-          <Link to="/contact" className="btn-primary">
-            Start Your UGC Campaign
+          <Link to="/book" className="btn-primary">
+            Book a Strategy Call
           </Link>
         </div>
       </div>

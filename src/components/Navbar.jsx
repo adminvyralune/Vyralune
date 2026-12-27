@@ -40,9 +40,10 @@ export default function Navbar() {
   const closeMenu = () => setMobileMenuOpen(false);
 
   const navLinks = [
-    { href: '/demo-ads', label: 'Demo Ads' },
     { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
+    { href: '/demo-ads', label: 'Work' },
+    { href: '/blog', label: 'Blog' },
     { href: '/contact', label: 'Contact' },
   ];
 
