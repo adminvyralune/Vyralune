@@ -5,7 +5,6 @@ import Services from '../components/Services';
 import WhoWeServe from '../components/WhoWeServe';
 import Process from '../components/Process';
 import Testimonials from '../components/Testimonials';
-import LeadMagnet from '../components/LeadMagnet';
 import About from '../components/About';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
@@ -22,7 +21,6 @@ export default function Home() {
         <WhoWeServe />
         <Process />
         <Testimonials />
-        <LeadMagnet />
         <About />
         <Contact />
       </main>
