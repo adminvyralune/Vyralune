@@ -16,7 +16,7 @@ const featuredReel = {
 };
 
 export default function Hero() {
-  const [ref, isVisible] = useScrollAnimation();
+  const [ref, isVisible] = useScrollAnimation({ threshold: 0.01, rootMargin: '0px' });
   const [modalOpen, setModalOpen] = useState(false);
   const modalVideoRef = useRef(null);
 

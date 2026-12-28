@@ -15,8 +15,8 @@ import { useEffect, useRef, useState } from 'react';
  */
 export function useScrollAnimation(options = {}) {
   const {
-    threshold = 0.01,
-    rootMargin = '0px',
+    threshold = 0.12,
+    rootMargin = '0px 0px -60px 0px',
     once = false,
     enabled = true,
   } = options;
