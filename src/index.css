@@ -91,6 +91,123 @@ textarea {
   transform: translateY(0);
 }
 
+/* Additional reveal variants */
+.animate-fade-in {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-fade-in.visible {
+  opacity: 1;
+}
+
+.animate-slide-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-slide-left {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-scale-up {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-scale-up.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Staggered scroll reveal delays for grid & list cards */
+.demo-reels-grid .animate-fade-up:nth-child(2),
+.industry-grid .animate-fade-up:nth-child(2),
+.process-grid .animate-fade-up:nth-child(2),
+.testimonials-grid .animate-fade-up:nth-child(2),
+.services-list .animate-fade-up:nth-child(2),
+.blog-grid .animate-fade-up:nth-child(2),
+.about-stats .animate-fade-up:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.demo-reels-grid .animate-fade-up:nth-child(3),
+.industry-grid .animate-fade-up:nth-child(3),
+.process-grid .animate-fade-up:nth-child(3),
+.testimonials-grid .animate-fade-up:nth-child(3),
+.services-list .animate-fade-up:nth-child(3),
+.blog-grid .animate-fade-up:nth-child(3),
+.about-stats .animate-fade-up:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.demo-reels-grid .animate-fade-up:nth-child(4),
+.industry-grid .animate-fade-up:nth-child(4),
+.process-grid .animate-fade-up:nth-child(4),
+.services-list .animate-fade-up:nth-child(4),
+.blog-grid .animate-fade-up:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.demo-reels-grid .animate-fade-up:nth-child(5),
+.industry-grid .animate-fade-up:nth-child(5),
+.blog-grid .animate-fade-up:nth-child(5) {
+  transition-delay: 320ms;
+}
+
+.demo-reels-grid .animate-fade-up:nth-child(6),
+.industry-grid .animate-fade-up:nth-child(6),
+.blog-grid .animate-fade-up:nth-child(6) {
+  transition-delay: 400ms;
+}
+
+/* Top scroll progress bar */
+.scroll-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--black);
+  z-index: 102;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Reduced motion — skip transforms entirely */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-slide-left,
+  .animate-scale-up {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .animate-fade-up.visible,
+  .animate-fade-in.visible,
+  .animate-slide-up.visible,
+  .animate-slide-left.visible,
+  .animate-scale-up.visible {
+    opacity: 1;
+  }
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;

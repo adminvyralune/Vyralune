@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 export default function BlogCard({ post, variant = 'default' }) {
+  const [ref, isVisible] = useScrollAnimation();
+
   return (
-    <article className={`blog-card blog-card--${variant}`}>
+    <article
+      ref={ref}
+      className={`blog-card blog-card--${variant} animate-fade-up ${isVisible ? 'visible' : ''}`}
+    >
       <Link to={`/blog/${post.slug}`} className="blog-card-link" aria-label={`Read ${post.title}`}>
         <div className="blog-card-image-wrapper">
           <img
