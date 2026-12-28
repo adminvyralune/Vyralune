@@ -82,19 +82,20 @@ textarea {
 
 .animate-fade-up {
   opacity: 0;
-  transform: translateY(36px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(48px) scale(0.97);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity, transform;
 }
 
 .animate-fade-up.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* Additional reveal variants */
 .animate-fade-in {
   opacity: 0;
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .animate-fade-in.visible {
@@ -103,8 +104,8 @@ textarea {
 
 .animate-slide-up {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(48px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .animate-slide-up.visible {
@@ -114,8 +115,8 @@ textarea {
 
 .animate-slide-left {
   opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(48px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .animate-slide-left.visible {
@@ -126,7 +127,7 @@ textarea {
 .animate-scale-up {
   opacity: 0;
   transform: scale(0.92);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .animate-scale-up.visible {
@@ -187,26 +188,7 @@ textarea {
   pointer-events: none;
 }
 
-/* Reduced motion — skip transforms entirely */
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-fade-in,
-  .animate-slide-up,
-  .animate-slide-left,
-  .animate-scale-up {
-    opacity: 0;
-    transform: none;
-    transition: opacity 0.4s ease;
-  }
-
-  .animate-fade-up.visible,
-  .animate-fade-in.visible,
-  .animate-slide-up.visible,
-  .animate-slide-left.visible,
-  .animate-scale-up.visible {
-    opacity: 1;
-  }
-}
+/* End scroll reveal styles */
 
 .btn-primary {
   display: inline-flex;

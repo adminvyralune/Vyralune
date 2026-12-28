@@ -30,12 +30,7 @@ export function useScrollAnimation(options = {}) {
   }, [threshold, rootMargin, once, enabled]);
 
   useEffect(() => {
-    // Respect users who prefer reduced motion — show content immediately.
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!enabled || prefersReducedMotion) {
+    if (!enabled) {
       setIsVisible(true);
       return undefined;
     }
