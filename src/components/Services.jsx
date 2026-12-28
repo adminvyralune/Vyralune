@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useStaggeredAnimation } from '../hooks/useStaggeredAnimation';
 
 const services = [
   {
@@ -85,7 +85,10 @@ const services = [
 ];
 
 export default function Services() {
-  const [ref, isVisible] = useScrollAnimation();
+  const { ref, isVisible, itemStyles } = useStaggeredAnimation({
+    count: services.length,
+    delay: 0.1,
+  });
   const [expandedIndex, setExpandedIndex] = useState(0);
 
   return (
@@ -100,7 +103,11 @@ export default function Services() {
         </header>
         <div className="services-list">
           {services.map((service, index) => (
-            <article key={index} className="service-item">
+            <article
+              key={index}
+              className={`service-item animate-fade-up ${isVisible ? 'visible' : ''}`}
+              style={itemStyles[index]}
+            >
               <span className="service-number" aria-hidden="true">{service.number}</span>
               <div className="service-content">
                 <div className="service-header">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useStaggeredAnimation } from '../hooks/useStaggeredAnimation';
 
 const steps = [
   {
@@ -68,7 +68,10 @@ const steps = [
 ];
 
 export default function Process() {
-  const [ref, isVisible] = useScrollAnimation();
+  const { ref, isVisible, itemStyles } = useStaggeredAnimation({
+    count: steps.length,
+    delay: 0.12,
+  });
   const [expandedStep, setExpandedStep] = useState(null);
 
   return (
@@ -80,7 +83,11 @@ export default function Process() {
         </header>
         <div className="process-grid">
           {steps.map((step, index) => (
-            <article key={index} className="process-step">
+            <article
+              key={index}
+              className={`process-step animate-fade-up ${isVisible ? 'visible' : ''}`}
+              style={itemStyles[index]}
+            >
               <div className="step-header">
                 <span className="step-number" aria-hidden="true">{step.number}</span>
                 <span className="step-timeframe">{step.timeframe}</span>

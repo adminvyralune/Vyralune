@@ -1,4 +1,4 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useStaggeredAnimation } from '../hooks/useStaggeredAnimation';
 
 const testimonials = [
   {
@@ -46,7 +46,10 @@ const getInitialsColor = (initials) => {
 };
 
 export default function Testimonials() {
-  const [ref, isVisible] = useScrollAnimation();
+  const { ref, isVisible, itemStyles } = useStaggeredAnimation({
+    count: testimonials.length,
+    delay: 0.14,
+  });
 
   return (
     <section ref={ref} className={`testimonials animate-fade-up ${isVisible ? 'visible' : ''}`} id="testimonials" aria-labelledby="testimonials-heading">
@@ -56,7 +59,11 @@ export default function Testimonials() {
         </header>
         <div className="testimonials-grid">
           {testimonials.map((testimonial, index) => (
-            <article key={index} className="testimonial-card">
+            <article
+              key={index}
+              className={`testimonial-card animate-fade-up ${isVisible ? 'visible' : ''}`}
+              style={itemStyles[index]}
+            >
               <div className="testimonial-author-header">
                 <div className="author-avatar" style={{ backgroundColor: getInitialsColor(testimonial.initials) }}>
                   {testimonial.initials}

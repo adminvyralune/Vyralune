@@ -1,4 +1,4 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useStaggeredAnimation } from '../hooks/useStaggeredAnimation';
 
 const industries = [
   {
@@ -34,7 +34,10 @@ const industries = [
 ];
 
 export default function WhoWeServe() {
-  const [ref, isVisible] = useScrollAnimation();
+  const { ref, isVisible, itemStyles } = useStaggeredAnimation({
+    count: industries.length,
+    delay: 0.1,
+  });
 
   return (
     <section ref={ref} className={`who-we-serve animate-fade-up ${isVisible ? 'visible' : ''}`} id="who-we-serve" aria-labelledby="who-we-serve-heading">
@@ -45,7 +48,11 @@ export default function WhoWeServe() {
         </header>
         <div className="industry-grid">
           {industries.map((industry, index) => (
-            <article key={index} className="industry-card">
+            <article
+              key={index}
+              className={`industry-card animate-fade-up ${isVisible ? 'visible' : ''}`}
+              style={itemStyles[index]}
+            >
               <span className="industry-icon">{industry.icon}</span>
               <h3 className="industry-title">{industry.name}</h3>
               <p className="industry-description">{industry.description}</p>

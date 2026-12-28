@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useStaggeredAnimation } from '../hooks/useStaggeredAnimation';
 
 const base = import.meta.env.BASE_URL;
 const media = (slug) => ({
@@ -67,7 +67,7 @@ const demoItems = [
   },
 ];
 
-function DemoReelCard({ item, onOpenModal }) {
+function DemoReelCard({ item, onOpenModal, style, isVisible }) {
   const videoRef = useRef(null);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -121,7 +121,8 @@ function DemoReelCard({ item, onOpenModal }) {
 
   return (
     <article
-      className="demo-reel-card"
+      className={`demo-reel-card animate-fade-up ${isVisible ? 'visible' : ''}`}
+      style={style}
       onMouseEnter={handlePlay}
       onMouseLeave={handlePause}
       onClick={handleClick}
@@ -246,7 +247,10 @@ function DemoReelModal({ item, onClose, isOpen }) {
 }
 
 export default function DemoReels() {
-  const [ref, isVisible] = useScrollAnimation();
+  const { ref, isVisible, itemStyles } = useStaggeredAnimation({
+    count: demoItems.length,
+    delay: 0.08,
+  });
   const [modalItem, setModalItem] = useState(null);
 
   const openModal = (item) => setModalItem(item);
@@ -261,8 +265,14 @@ export default function DemoReels() {
         </header>
 
         <div className="demo-reel-grid" role="grid" aria-label="Demo reels">
-          {demoItems.map((item) => (
-            <DemoReelCard key={item.id} item={item} onOpenModal={openModal} />
+          {demoItems.map((item, index) => (
+            <DemoReelCard
+              key={item.id}
+              item={item}
+              isVisible={isVisible}
+              onOpenModal={openModal}
+              style={itemStyles[index]}
+            />
           ))}
         </div>
 

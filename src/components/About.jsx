@@ -1,8 +1,16 @@
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useStaggeredAnimation } from '../hooks/useStaggeredAnimation';
 import { Link } from 'react-router-dom';
 
 export default function About() {
-  const [ref, isVisible] = useScrollAnimation();
+  const stats = [
+    { value: '500+', label: 'Vetted Creators Globally' },
+    { value: '5–7 days', label: 'Average Turnaround' },
+    { value: '25+', label: 'Countries Covered' },
+  ];
+  const { ref, isVisible, itemStyles } = useStaggeredAnimation({
+    count: stats.length,
+    delay: 0.12,
+  });
 
   return (
     <section ref={ref} className={`about animate-fade-up ${isVisible ? 'visible' : ''}`} id="about" aria-labelledby="about-heading">
@@ -29,18 +37,16 @@ export default function About() {
               </p>
             </div>
             <div className="about-stats">
-              <div className="stat">
-                <span className="stat-value">500+</span>
-                <span className="stat-label">Vetted Creators Globally</span>
-              </div>
-              <div className="stat">
-                <span className="stat-value">5–7 days</span>
-                <span className="stat-label">Average Turnaround</span>
-              </div>
-              <div className="stat">
-                <span className="stat-value">25+</span>
-                <span className="stat-label">Countries Covered</span>
-              </div>
+              {stats.map((stat, index) => (
+                <div
+                  key={index}
+                  className={`stat animate-fade-up ${isVisible ? 'visible' : ''}`}
+                  style={itemStyles[index]}
+                >
+                  <span className="stat-value">{stat.value}</span>
+                  <span className="stat-label">{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
           <div className="about-founder">
